@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NT · Motion designer</title>
+<meta name="description" content="NT — motion designer. Projetos, orçamentos e contato.">
+<meta name="theme-color" content="#0b0a0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<link rel="stylesheet" href="./css/site.css">
+</head>
+<body class="locked">
+
+<!-- ============ INTRO / CLAQUETE ============ -->
+<div id="intro" role="dialog" aria-modal="true" aria-label="Entrada">
+  <div class="slate">
+    <div class="slate-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="slate-body">
+      <div class="slate-row"><span>Projeto</span><strong>NT · Portfólio</strong></div>
+      <div class="slate-row"><span>Cena</span><strong id="slateScene">00</strong><span>Take</span><strong>01</strong></div>
+      <div class="slate-row"><span>Status</span><strong id="slateStatus">Carregando</strong></div>
+      <div class="load"><div class="load-bar"><i id="loadBar"></i></div><b id="loadPct">00%</b></div>
+      <div class="enter" id="enterBox">
+        <button class="btn primary" id="enterSound" type="button">Entrar com som</button>
+        <button class="btn" id="enterMute" type="button">Entrar sem som</button>
+      </div>
+      <p class="slate-hint">Enter para entrar · Esc para pular</p>
+    </div>
+  </div>
+  <div class="shutter s1"></div><div class="shutter s2"></div>
+</div>
+
+<!-- ============ CAMADAS FIXAS ============ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="ring"></span><span class="cdot"></span><span class="clabel" id="clabel"></span></div>
+<div class="vhs" id="vhs" aria-hidden="true"><b>◀◀ REW</b><span id="vhsTc">00:00:00:00</span></div>
+
+<header class="top">
+  <a class="logo" href="#inicio" data-cursor="início">NT<i></i></a>
+  <div class="chapter" aria-live="polite"><span id="chapNum">00</span><span id="chapName">Início</span></div>
+  <div class="top-r">
+    <span class="status"><span class="dot" id="statusDot"></span><span id="statusTxt">Comissões abertas</span></span>
+    <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Som">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i></i></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Capítulos" hidden>
+  <ol id="menuList"></ol>
+  <div class="menu-foot"><span id="menuTc">00:00:00:00</span><span>NT · Motion designer</span></div>
+</nav>
+
+<!-- timeline fixa: o scroll é a agulha -->
+<div class="timeline" id="timeline" aria-label="Linha do tempo da página">
+  <span class="tl-tc" id="tlTc">00:00:00:00</span>
+  <div class="tl-track" id="tlTrack" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Posição na página">
+    <div class="tl-clips" id="tlClips"></div>
+    <div class="tl-head" id="tlHead"></div>
+  </div>
+  <span class="tl-fps">24 fps</span>
+</div>
+
+<main>
+  <!-- 00 INÍCIO -->
+  <section class="hero" id="inicio" data-chapter="Início">
+    <div class="hero-copy">
+      <p class="kicker"><span class="dot"></span><span id="funcao">Motion designer</span></p>
+      <h1 class="name" aria-label="NT"><span class="glitch" data-text="NT">NT</span><b>.</b></h1>
+      <p class="lead" id="lead">Motion design e composição visual para vídeos, aberturas e conteúdo digital.</p>
+      <div class="cta">
+        <a class="btn primary" href="#trabalhos" data-cursor="ver">Ver projetos</a>
+        <a class="btn" href="#comissoes" data-cursor="orçamento">Solicitar orçamento</a>
+      </div>
+      <dl class="hero-stats" id="heroStats"></dl>
+    </div>
+    <div class="monitor">
+      <div class="monitor-bar"><span><i class="rec"></i>Programa</span><span id="monTc">00:00:00:00</span></div>
+      <div class="screen" id="heroBox" role="img" aria-label="Ilustração animada do NT">
+        <div class="safe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="monitor-foot"><span>CAM A</span><span>4:5</span><span>ISO 800</span><span class="live">AO VIVO</span></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq1"></div></div>
+
+  <!-- 01 TRABALHOS -->
+  <section class="sec" id="trabalhos" data-chapter="Projetos">
+    <div class="sec-head">
+      <p class="eyebrow">Capítulo 01</p>
+      <h2 data-scramble>Projetos</h2>
+      <p class="muted">Selecione um projeto para visualizar.</p>
+    </div>
+    <div class="reel-wrap">
+      <div class="reel" id="reel" tabindex="0" aria-label="Projetos"></div>
+      <div class="reel-nav"><button class="icon-btn big" id="reelPrev" type="button" aria-label="Anterior">←</button><span id="reelPos">01 / 05</span><button class="icon-btn big" id="reelNext" type="button" aria-label="Próximo">→</button></div>
+    </div>
+
+    <p class="note" id="sampleNote">Projetos de exemplo — substitua em js/site.config.js.</p>
+  </section>
+
+  <div class="marquee alt" aria-hidden="true"><div class="mq-track rev" id="mq2"></div></div>
+
+  <!-- 02 SOBRE -->
+  <section class="sec" id="sobre" data-chapter="Sobre">
+    <div class="about">
+      <div>
+        <p class="eyebrow">Capítulo 02</p>
+        <h2 data-scramble>Sobre</h2>
+        <div class="bio" id="bio"></div>
+      </div>
+      <aside class="inspector" aria-label="Ficha do editor">
+        <div class="insp-bar"><span>Propriedades</span><span>nt.aep</span></div>
+        <div class="insp-thumb"><span>NT</span></div>
+        <dl id="inspector"></dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 03 COMISSÕES -->
+  <section class="sec comm" id="comissoes" data-chapter="Comissões">
+    <div class="sec-head">
+      <p class="eyebrow">Capítulo 03</p>
+      <h2 data-scramble>Comissões</h2>
+      <p class="muted" id="valores"></p>
+    </div>
+    <div class="services" id="services"></div>
+    <div class="wiz" id="wiz">
+      <div class="wiz-head">
+        <h3>Solicitação de orçamento</h3>
+        <span class="status"><span class="dot" id="wizDot"></span><span id="wizStatus">Comissões abertas</span></span>
+      </div>
+      <ol class="wiz-rail" id="wizRail">
+        <li data-s="0"><b>Etapa 1</b><span>O projeto</span></li>
+        <li data-s="1"><b>Etapa 2</b><span>Referências</span></li>
+        <li data-s="2"><b>Etapa 3</b><span>Contato</span></li>
+        <li data-s="3"><b>Etapa 4</b><span>Enviar</span></li>
+      </ol>
+      <div class="wiz-prog"><i id="wizProg"></i></div>
+      <form id="orderForm" novalidate>
+        <fieldset class="wiz-step" data-s="0">
+          <legend>Para que você precisa de mim?</legend>
+          <p class="muted">Descreva o projeto: onde o vídeo será usado, o que deve comunicar e a duração aproximada.</p>
+          <textarea id="fIdeia" rows="6" placeholder="Ex.: abertura animada de 10 segundos para um canal no YouTube, com o logo e a paleta da marca."></textarea>
+          <p class="err" id="err0"></p>
+        </fieldset>
+        <fieldset class="wiz-step" data-s="1" hidden>
+          <legend>Referências</legend>
+          <p class="muted">Links de vídeos, artes ou estilos que se aproximam do que você imagina. Opcional, mas ajuda muito.</p>
+          <div class="refs" id="refs"></div>
+          <button class="btn" type="button" id="addRef">+ Adicionar link</button>
+          <label>Observações<textarea id="fRefNotes" rows="3" placeholder="O que você gosta em cada referência"></textarea></label>
+        </fieldset>
+        <fieldset class="wiz-step" data-s="2" hidden>
+          <legend>Contato</legend>
+          <p class="muted">Como posso te responder.</p>
+          <div class="row2">
+            <label>Nome ou empresa<input id="fNome" autocomplete="name"></label>
+            <label>Plataforma<select id="fOnde"><option>X / Twitter</option><option>Discord</option><option>Instagram</option><option>E-mail</option></select></label>
+          </div>
+          <label>Usuário ou endereço<input id="fUser" autocomplete="off" placeholder="@usuario ou e-mail"></label>
+          <p class="err" id="err2"></p>
+        </fieldset>
+        <fieldset class="wiz-step" data-s="3" hidden>
+          <legend>Enviar</legend>
+          <p class="muted">Revise a mensagem, copie e envie pela DM. Valores e prazos chegam na resposta.</p>
+          <pre class="preview" id="preview" aria-live="polite"></pre>
+          <div class="cta">
+            <button class="btn primary" type="button" id="copyBtn" data-cursor="copiar">Copiar mensagem</button>
+            <a class="btn" id="dmBtn" href="#contato" data-cursor="abrir">Enviar pelo X ↗</a>
+          </div>
+          <p class="copied" id="copied" role="status"></p>
+        </fieldset>
+        <div class="wiz-nav">
+          <button class="btn" type="button" id="wizBack">← Voltar</button>
+          <span class="muted" id="wizCount">1 de 4</span>
+          <button class="btn primary" type="button" id="wizNext">Continuar →</button>
+        </div>
+      </form>
+      <p class="note">Sem valores ou prazos aqui — eles são informados na resposta. Nada é enviado por este site.</p>
+    </div>
+  </section>
+
+  <!-- 04 CONTATO -->
+  <section class="sec" id="contato" data-chapter="Contato">
+    <div class="sec-head">
+      <p class="eyebrow">Capítulo 04</p>
+      <h2 data-scramble>Contato</h2>
+      <p class="muted">Orçamentos e solicitações por mensagem direta.</p>
+    </div>
+    <div class="socials" id="socials"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-big" aria-hidden="true"><span>NT</span><span>NT</span><span>NT</span></div>
+  <div class="foot-row">
+    <span>© <span id="year">2026</span> NT · Motion designer</span>
+    <span class="rec-line"><i class="rec"></i><span id="footTc">00:00:00:00</span></span>
+    <button class="btn" id="rewind" type="button" data-cursor="topo">Voltar ao topo ↑</button>
+  </div>
+</footer>
+
+<!-- ============ PLAYER ============ -->
+<div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
+  <div class="p-box">
+    <div class="p-bar"><span><i class="rec"></i><span id="pIdx">01</span> · Visualizador</span><button class="icon-btn" id="pClose" type="button" aria-label="Fechar">✕</button></div>
+    <div class="p-screen" id="pScreen"></div>
+    <div class="p-info">
+      <div><h3 id="pTitle"></h3><p class="muted" id="pMeta"></p></div>
+      <div class="cta"><button class="icon-btn big" id="pPrev" type="button" aria-label="Trabalho anterior">←</button><button class="icon-btn big" id="pNext" type="button" aria-label="Próximo trabalho">→</button><a class="btn" id="pOpen" target="_blank" rel="noopener">Abrir no YouTube ↗</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="./js/site.config.js"></script>
+<script src="./js/nt-hero.js"></script>
+<script src="./js/app.js"></script>
+<script src="./assets/deaz.data.js" async id="heroData"></script>
+</body>
+</html>
